@@ -4,7 +4,7 @@ PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or re
 
 ## Ubuntu 14.04/16.04
 
-PIRATE Dependencies:
+PIRATE dependencies:
 ```
 sudo apt-get install cd-hit ncbi-blast+ mcl parallel mafft fasttree
 ```
