@@ -6,11 +6,13 @@ PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or re
 
 PIRATE dependencies:
 ```
-sudo apt-get install cd-hit ncbi-blast+ mcl parallel mafft fasttree
+sudo apt-get install cpanm cd-hit ncbi-blast+ mcl parallel mafft fasttree
+cpanm Bio::Perl
 ```
 or install dependencies via conda:
 ```
-conda install -c bioconda cd-hit blast mcl parallel mafft fasttree perl-bioperl 
+conda install -c bioconda cd-hit blast mcl parallel mafft fasttree perl-bioperl diamond
+conda install -c r "r>=3.4.1" r-ggplot2 r-dplyr bioconductor-ggtree>=1.8.2 # optional for plotting.
 ```  
 Installing PIRATE:
 ```
