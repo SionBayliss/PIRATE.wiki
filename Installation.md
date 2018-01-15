@@ -8,6 +8,10 @@ PIRATE dependencies:
 ```
 sudo apt-get install cd-hit ncbi-blast+ mcl parallel mafft fasttree
 ```
+or install dependencies via conda:
+```
+conda install conda install cd-hit blast mcl parallel mafft fasttree
+```  
 Installing PIRATE:
 ```
 # clone repository
