@@ -1,8 +1,6 @@
-### Installation
-
 PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or required and optional dependencies that are simple to install. More options for installation on other systems and package managers is planned 
 
-## Ubuntu 14.04/16.04
+### Ubuntu 14.04/16.04
 
 PIRATE dependencies:
 ```
