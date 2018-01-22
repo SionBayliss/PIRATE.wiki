@@ -47,23 +47,23 @@ In order to use the core functionality of PIRATE invoke it using the PIRATE.pl s
 ### Basic usage examples
 PIRATE will run over  a range of thresholds (50,60,70,80,90,95,98), classify paralogs and produce an output folder in the input directory.
 ```
-PIRATE.pl -i /path/to/gff/files/
+pirate -i /path/to/gff/files/
 ```
 PIRATE will run over a predefined range of thresholds (-s 50,70,90,95), classify paralogs and produce an output folder in the specified directory (-o). Additionally, all individual gene sequences will be aligned and a core gene alignment produced (-a).
 ```
-PIRATE.pl -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a 
+pirate -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a 
 ```
 Paralog classification can sometime take some time for a large number of samples with open pangeomes. First run PIRATE with paralog classification off (--para-off) and then classify paralogs at a later date.
 ```
-PIRATE.pl -i /path/to/gff/files/ --para-off 
+pirate -i /path/to/gff/files/ --para-off 
 ```
 Run PIRATE on a pangenome created by a previous PIRATE run without recreating the pangenome (--pan-off). Note that the thresholds selected (-s) should 'exactly' match the original thresholds. 
 ```
-PIRATE.pl -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
+pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
 ```
 
 ### Advanced usage examples
 
 ```
-PIRATE.pl -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
+pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
 ```
