@@ -1,5 +1,11 @@
 PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or required and optional dependencies that are simple to install. More options for installation on other systems and package managers is planned 
 
+### conda
+Installing PIRATE using conda is currently only available for Linux 16.04.
+```
+conda install -c sionbayliss pirate 
+conda install r==3.4.1 r-ggplot2==2.2.1 r-dplyr==0.7.0 bioconductor-ggtree==1.8.2 r-phangorn==2.2.0 # optional dependencies
+```
 ### Ubuntu 14.04/16.04
 
 PIRATE dependencies:
@@ -7,11 +13,6 @@ PIRATE dependencies:
 sudo apt-get install cpanm cd-hit ncbi-blast+ mcl parallel mafft fasttree
 cpanm Bio::Perl
 ```
-or install dependencies via conda:
-```
-conda install -c bioconda cd-hit blast mcl parallel mafft fasttree perl-bioperl diamond
-conda install -c r "r>=3.4.1" r-ggplot2 r-dplyr bioconductor-ggtree>=1.8.2 # optional for plotting.
-```  
 Installing PIRATE:
 ```
 # clone repository
