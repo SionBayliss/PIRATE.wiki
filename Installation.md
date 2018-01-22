@@ -4,7 +4,9 @@ PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or re
 Installing PIRATE using conda is currently only available for Linux 16.04.
 ```
 conda install -c sionbayliss pirate 
-conda install r==3.4.1 r-ggplot2==2.2.1 r-dplyr==0.7.0 bioconductor-ggtree==1.8.2 r-phangorn==2.2.0 # optional dependencies
+
+# optional dependencies for plotting
+conda install r==3.4.1 r-ggplot2==2.2.1 r-dplyr==0.7.0 bioconductor-ggtree==1.8.2 r-phangorn==2.2.0
 ```
 ### Ubuntu 14.04/16.04
 
