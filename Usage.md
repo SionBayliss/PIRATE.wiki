@@ -47,19 +47,27 @@ In order to use the core functionality of PIRATE invoke it using the PIRATE.pl s
 ### Basic usage examples
 PIRATE will run over  a range of thresholds (50,60,70,80,90,95,98), classify paralogs and produce an output folder in the input directory.
 ```
-pirate -i /path/to/gff/files/
+PIRATE -i /path/to/gff/files/
 ```
 PIRATE will run over a predefined range of thresholds (-s 50,70,90,95), classify paralogs and produce an output folder in the specified directory (-o). Additionally, all individual gene sequences will be aligned and a core gene alignment produced (-a).
 ```
-pirate -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a 
+PIRATE -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a 
 ```
 Paralog classification can sometime take some time for a large number of samples with open pangeomes. First run PIRATE with paralog classification off (--para-off) and then classify paralogs at a later date.
 ```
-pirate -i /path/to/gff/files/ --para-off 
+PIRATE -i /path/to/gff/files/ --para-off 
 ```
 Run PIRATE on a pangenome created by a previous PIRATE run without recreating the pangenome (--pan-off). Note that the thresholds selected (-s) should 'exactly' match the original thresholds. 
 ```
-pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
+PIRATE -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
+```
+Create a pangenome on CDS features using nucleotide identity rather than amino acid identity (-n).
+```
+PIRATE -i /path/to/gff/files/ -n 
+```
+Run PIRATE tRNA and rRNA features in input GFF3 files (-f). By default, this will run on nucleotides rather than amino acids.
+```
+PIRATE -i /path/to/gff/files/ -f "rRNA,tRNA"  
 ```
 
 ### Advanced usage examples
@@ -77,7 +85,7 @@ PIRATE allows for more finescale control of the parameters used for pangneome co
 	--hsp_prop			remove BLAST hsps that are < hsp_prop proportion of query length/query hsp length [default: 0]
 
 ```
-WIP
+Create a pangenome using diamond (faster )rather than BLAST for homology searching (-k and --diamond). 
 ```
-pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
+PIRATE -i /path/to/gff/files/ -k "--diamond"
 ```
