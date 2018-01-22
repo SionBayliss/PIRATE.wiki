@@ -44,7 +44,7 @@ In order to use the core functionality of PIRATE invoke it using the PIRATE.pl s
  -h|--help 	usage information
  
 ```
-### Basic usage examples
+### Basic examples
 PIRATE will run over  a range of thresholds (50,60,70,80,90,95,98), classify paralogs and produce an output folder in the input directory.
 ```
 PIRATE -i /path/to/gff/files/
@@ -70,22 +70,27 @@ Run PIRATE tRNA and rRNA features in input GFF3 files (-f). By default, this wil
 PIRATE -i /path/to/gff/files/ -f "rRNA,tRNA"  
 ```
 
-### Advanced usage examples
+### Advanced examples
 
 PIRATE allows for more finescale control of the parameters used for pangneome construction by passing commands to pangenome_construction.pl directly using the -k option. The applicable options are listed below:
 
 ```	
-	-p|--perc			% identity threshold to use for pangenome construction [default: 98]
-	-s|--steps			% identity thresholds to use for pangenome construction [default: 50,60,70,80,90,95,98]
-	-cdl|--cdlow		cdhit lowest percentage id [default: 98]
-	-cds|--cdstep		cdhit step size [default: 0.5]
-	-f|--flat			mcl inflation value [default: 1.5]
-	-e|--evalue			e-value used for blast hit filtering [default: 1E-6]
-	-d|--diamond		use diamond instead of BLAST - incompatible with --nucleotide [default: off]
-	--hsp_prop			remove BLAST hsps that are < hsp_prop proportion of query length/query hsp length [default: 0]
+ -p|--perc	% identity threshold to use for pangenome construction [default: 98]
+ -s|--steps	% identity thresholds to use for pangenome construction [default: 
+                50,60,70,80,90,95,98]
+ -cdl|--cdlow	cdhit lowest percentage id [default: 98]
+ -cds|--cdstep	cdhit step size [default: 0.5]
+ -f|--flat	mcl inflation value [default: 1.5]
+ -e|--evalue	e-value used for blast hit filtering [default: 1E-6]
+ -d|--diamond	use diamond instead of BLAST - incompatible with --nucleotide [default: off]
+ --hsp_prop	remove BLAST hsps that are < hsp_prop proportion of query length/query hsp length [default: 0]
 
 ```
-Create a pangenome using diamond (faster )rather than BLAST for homology searching (-k and --diamond). 
+Create a pangenome using diamond (faster) rather than BLAST for homology searching (-k and --diamond). 
 ```
 PIRATE -i /path/to/gff/files/ -k "--diamond"
+```
+Create a pangenome by initially clustering the input fasta file with cdhit using a step size of 1% (-cds) until 95% identity (-cdl) over a %identity threshold range of 90,91,92,93,94,95% (-s)
+```
+PIRATE -i /path/to/gff/files/ -s "90,91,92,93,94,95" -k "-cds 1 -cdl 95"
 ```
