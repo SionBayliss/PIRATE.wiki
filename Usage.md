@@ -64,6 +64,20 @@ pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off
 
 ### Advanced usage examples
 
+PIRATE allows for more finescale control of the parameters used for pangneome construction by passing commands to pangenome_construction.pl directly using the -k option. The applicable options are listed below:
+
+```	
+	-p|--perc			% identity threshold to use for pangenome construction [default: 98]
+	-s|--steps			% identity thresholds to use for pangenome construction [default: 50,60,70,80,90,95,98]
+	-cdl|--cdlow		cdhit lowest percentage id [default: 98]
+	-cds|--cdstep		cdhit step size [default: 0.5]
+	-f|--flat			mcl inflation value [default: 1.5]
+	-e|--evalue			e-value used for blast hit filtering [default: 1E-6]
+	-d|--diamond		use diamond instead of BLAST - incompatible with --nucleotide [default: off]
+	--hsp_prop			remove BLAST hsps that are < hsp_prop proportion of query length/query hsp length [default: 0]
+
+```
+WIP
 ```
 pirate -i /path/to/gff/files/ -o /path/to/previous/output_directory/ --pan-off 
 ```
