@@ -49,9 +49,9 @@ PIRATE will run over  a range of thresholds (50,60,70,80,90,95,98), classify par
 ```
 PIRATE -i /path/to/gff/files/
 ```
-PIRATE will run over a predefined range of thresholds (-s 50,70,90,95), classify paralogs and produce an output folder in the specified directory (-o). Additionally, all individual gene sequences will be aligned and a core gene alignment produced (-a).
+PIRATE will run over a predefined range of thresholds (-s 50,70,90,95), classify paralogs and produce an output folder in the specified directory (-o). Individual gene sequences will be aligned and a core gene alignment produced (-a). Graphical summaries and plots will be produced in R if optional dependencies have been installed (-r). 
 ```
-PIRATE -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a 
+PIRATE -i /path/to/gff/files/ -s "50,70,90,95" -o /path/to/output_directory/ -a -r
 ```
 Paralog classification can sometime take some time for a large number of samples with open pangeomes. First run PIRATE with paralog classification off (--para-off) and then classify paralogs at a later date.
 ```
@@ -75,9 +75,6 @@ PIRATE -i /path/to/gff/files/ -f "rRNA,tRNA"
 PIRATE allows for more finescale control of the parameters used for pangneome construction by passing commands to pangenome_construction.pl directly using the -k option. The applicable options are listed below:
 
 ```	
- -p|--perc	% identity threshold to use for pangenome construction [default: 98]
- -s|--steps	% identity thresholds to use for pangenome construction [default: 
-                50,60,70,80,90,95,98]
  -cdl|--cdlow	cdhit lowest percentage id [default: 98]
  -cds|--cdstep	cdhit step size [default: 0.5]
  -f|--flat	mcl inflation value [default: 1.5]
@@ -93,4 +90,12 @@ PIRATE -i /path/to/gff/files/ -k "--diamond"
 Create a pangenome by initially clustering the input fasta file with cdhit using a step size of 1% (-cds) until 95% identity (-cdl) over a %identity threshold range of 90,91,92,93,94,95% (-s)
 ```
 PIRATE -i /path/to/gff/files/ -s "90,91,92,93,94,95" -k "-cds 1 -cdl 95"
+```
+Create a pangenome for a collection of highly similar genomes. Initially only cluster using cdhit at 100% (-cdl) over a range of high thresholds (-s). Use a stringent homology e-value cutoff (-e) and exclude hits that do not have HSPs that are greater than 50% of the length of the query or input sequence (--hsp_prop)
+```
+PIRATE -i /path/to/gff/files/ -s "95,96,97,98,99,100" -k "-cdl 100 --e 1E-12 --hsp_prop"
+```
+A complicated one. Create a pangenome for a range of sequence features (-f), using nucleotide sequence homology (implied by non-CDS features), over a closely related range of % identity thresholds (-s), using a lower cut-off for cd-hit (-k and -cdl), using stringent homology parameters (-k and -e), align all sequence features (-a) and produce R plots (-r).
+```
+PIRATE -i /path/to/gff/files/ -f "tRNA,rRNA,CDS" -s "95,96,97,98" -k "-cdl 98 --e 1E-12" -a -r
 ```
