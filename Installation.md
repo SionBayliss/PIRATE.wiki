@@ -1,6 +1,6 @@
 PIRATE was developed and tested on Ubuntu 14.04 and 16.04. It has a number or required and optional dependencies that are simple to install. More options for installation on other systems and package managers is planned 
 
-### conda
+### Conda
 Installing PIRATE using conda is currently only available for Linux 16.04.
 ```
 conda install -c sionbayliss pirate 
