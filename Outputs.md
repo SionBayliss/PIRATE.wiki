@@ -15,17 +15,30 @@ PIRATE produces number of output files. These have been summarised below:
 ## PIRATE.*.tsv file format
 PIRATE.gene_families.tsv, PIRATE.unique_alleles.tsv and PIRATE.all_alleles.tsv files all share the same file format. 
 
-1. allele_name - a unique identifier for the allele described. This is omitted in the gene families file.  
-2. cluster_family - the unique numeric identifier for the gene family (prefixed with g). If the family name is contains a numeric suffix (e.g. _01) then the family contained paralogs and has been split into 1 or more core alleles/families.
-3. consensus_gene_name - the most frequent gene name from the original GFF3 file annotation within the cluster (NAs omitted).
-4. consensus_product - the most frequent product information from the original GFF3 file annotation within the cluster (NAs omitted).
-5. threshold - the highest threshold at which all loci within the allele/family clustered together i.e. how similar the loci are to one another.
-6. alleles_at_max_threshold - the number of unique alleles at the highest homology threshold used in the analysis. A proxy for the diversity within the gene_family.
-7. number_genomes - the number of genomes that contain the gene family.
-8-10. average/min/max_dose - summary statistics for copy number of the gene family (dosage) per genome. This is corrected for fission/fusion genes i.e. three loci in a single fusion cluster are considered a dosage of 1.
-11-12. genomes_containing_fission/duplication - total number of genomes containing one or more fusion or multicopy loci.
-13-14. number_of_fission/duplicated_loci - total number of fusion or multicopy loci in all genomes per family/allele.
-15. products - counts of unique product annotation for the loci in the family/allele in the original GFF3 files (highest -> lowest).
-16. gene_names -  counts of unique gene names for the loci in the family/allele in the original GFF3 files (highest -> lowest).__
-17-19. min/max/average_length (bp) - summary stats of the length of the gene in base pairs for each loci within the family/allele. 
-20+. genome_names - one column per genome which contains the gene family. Rows contain the locus tags of each loci per genome. Loci encased in brackets and separated by a colon have been assigned as as fusion cluster by PIRATE (e.g. (example_001:example_002) ) 
+1/ **allele_name** - a unique identifier for the allele described. This is omitted in the gene families file.  
+
+2/ **cluster_family** - the unique numeric identifier for the gene family (prefixed with g). If the family name is contains a numeric suffix (e.g. _01) then the family contained paralogs and has been split into 1 or more core alleles/families.
+
+3/ **consensus_gene_name** - the most frequent gene name from the original GFF3 file annotation within the cluster (NAs omitted).
+
+4/ **consensus_product** - the most frequent product information from the original GFF3 file annotation within the cluster (NAs omitted).
+
+5/ **threshold** - the highest threshold at which all loci within the allele/family clustered together i.e. how similar the loci are to one another.
+
+6/ **alleles_at_max_threshold** - the number of unique alleles at the highest homology threshold used in the analysis. A proxy for the diversity within the gene_family.
+
+7/ **number_genomes** - the number of genomes that contain the gene family.
+
+8-10/ **average/min/max_dose** - summary statistics for copy number of the gene family (dosage) per genome. This is corrected for fission/fusion genes i.e. three loci in a single fusion cluster are considered a dosage of 1.
+
+11-12/ **genomes_containing_fission/duplication**- total number of genomes containing one or more fusion or multicopy loci.   
+
+13-14/ **number_of_fission/duplicated_loci** - total number of fusion or multicopy loci in all genomes per family/allele.
+
+15/ **products** - counts of unique product annotation for the loci in the family/allele in the original GFF3 files (highest -> lowest).
+
+16/ **gene_names** -  counts of unique gene names for the loci in the family/allele in the original GFF3 files (highest -> lowest).__
+
+17-19/ **min/max/average_length(bp) **- summary stats of the length of the gene in base pairs for each loci within the family/allele. 
+
+20+/ **genome_names**- one column per genome which contains the gene family. Rows contain the locus tags of each loci per genome. Loci encased in brackets and separated by a colon have been assigned as as fusion cluster by PIRATE (e.g. (example_001:example_002) ) 
