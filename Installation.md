@@ -13,7 +13,7 @@ conda install r==3.4.1 r-ggplot2==2.2.1 r-dplyr==0.7.0 bioconductor-ggtree==1.8.
 PIRATE dependencies:
 ```
 sudo apt-get install cpanminus cd-hit ncbi-blast+ mcl parallel mafft fasttree
-cpanm Bio::Perl
+sudo cpanm Bio::Perl
 ```
 Installing PIRATE:
 ```
