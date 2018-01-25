@@ -14,15 +14,15 @@ PIRATE dependencies:
 ```
 sudo apt-get install cpanminus cd-hit ncbi-blast+ mcl parallel mafft fasttree
 sudo cpanm Bio::Perl
+# [optional] diamond will need to be installed manually and added to path.
 ```
 Installing PIRATE:
 ```
 # clone repository
 git clone "https://github.com/SionBayliss/PIRATE.git"
 
-# add bin to .bashrc
-echo "./PIRATE/bin/ >> ~/.bashrc" 
-
+#  edit the line below and add it to the .bashrc file or run from the installation folder.
+export PATH=$PATH:/path/to/PIRATE/bin/ 
 ```
 R is used to prepare optional output figures. Update R before installing:
 ```Rscript
