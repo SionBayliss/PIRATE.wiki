@@ -1,3 +1,13 @@
-### Pangenome Iterative Refinement and Threshold Evaluation (PIRATE)
+## SUMMARY 
+Cataloguing genes and their distributions within natural bacterial populations is essential for understanding evolutionary processes and the genetic bases of adaptation.  genes that are shared between different bacterial strains and species is essential for understanding the genomic variation that underlies the enormous phenotypic variation observed in the microbial world. Here we present a pangenomics toolbox, PIRATE, which identifies and classifies orthologous gene families in bacterial pangenomes over a wide range of sequence similarity thresholds. PIRATE builds upon recent scalable software developments for the rapid interrogation of pangenomes from large dat thousands of genomes. PIRATE clusters genes (or other annotated features) over a wide range of amino-acid or nucleotide identity thresholds, and classifies paralogous genes families into either putative gene fission/fusion events or gene duplications. Furthermore, PIRATE provides a measure of allelic variance and cluster homology, and orders the resulting pangenome on a pangenome graph. Additional scripts are provided for comparison and visualization. PIRATE provides a robust framework for analysing the pangenomes of bacteria, from largely clonal to panmictic species.
 
-PIRATE is a toolbox for identifying and exploring the pangenome of collection of bacterial genomes. Recent software packages, such as [roary](https://sanger-pathogens.github.io/Roary/) and [LS-BSR](https://github.com/jasonsahl/LS-BSR), have allowed for users to construct pangenomes of ever greater numbers of bacterial genomes on easily accessible hardware over convenient timeframes. However, many of the current methodologies use set thresholds for amino acid or nucleotide diversity. They may therefore misidentify core or accessory genes that are sufficiently diverged than they are are not clustered together at the selected threshold. PIRATE extends the methodology developed for roary and applies it over a range of possible thresholds (amino acid or nucleotide diversity). Genes are clustered initially based upon their %identity and then separated into distinct clusters if, at any threshold, the dosage of the genes in all of the genomes in a cluster is equal to 1. The original cluster nomenclature is retained, allowing for the identification of related gene clusters. Furthermore, PIRATE classifies paralogous genes into either putative gene fission/fusion events or gene duplications/loss, providing a robust framework for studying these events within a collection of genomes.
+#### Availability and implementation
+PIRATE is implemented in Perl and is freely available under an GNU GPL 3 open source license from https://github.com/SionBayliss/PIRATE.
+
+**Contact**: s.bayliss (AT) bath.ac.uk
+
+#### Additional Details
+The [PIRATE wiki](https://github.com/SionBayliss/PIRATE/wiki) contains additional information on the methodology and outputs. 
+
+#### Referencing
+An application note is in preparation/submission.
