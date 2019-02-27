@@ -1,4 +1,3 @@
-## Output files
 PIRATE produces number of output files. These have been summarised below:
 
 * **PIRATE.pangenome_summary.txt** - short summary of the number and frequency of genes in the pangenome.
