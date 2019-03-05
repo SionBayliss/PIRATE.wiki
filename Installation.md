@@ -7,7 +7,7 @@ Installation using conda has been tested on Ubuntu 16.04.
 conda install -c sionbayliss pirate 
 
 # optional dependencies for plotting figures in R
-conda install r==3.5.1 r-ggplot2==3.1.0 r-dplyr==0.7.6 bioconductor-ggtree==1.12.7 r-phangorn==2.4.0 r-gridextra
+conda install r==3.5.1 r-ggplot2==3.1.0 r-dplyr==0.7.6 bioconductor-ggtree==1.14.4 r-phangorn==2.4.0 r-gridextra
 ```
 #### Ubuntu 14.04/16.04
 
